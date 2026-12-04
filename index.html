@@ -17,7 +17,10 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 .stat b{font-size:26px;font-variant-numeric:tabular-nums}
 #time.low{color:var(--hot)}
 #sound{pointer-events:auto;background:var(--panel);border:0;border-radius:50%;width:44px;height:44px;font-size:20px;color:var(--text);cursor:pointer}
-#arena{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1c2350,var(--bg) 70%)}
+
+/* Background image (falls back to dark color if bg.jpg is missing) */
+#arena{position:fixed;inset:0;overflow:hidden;background:var(--bg) url("bg.jpg") center / cover no-repeat}
+
 .face{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;cursor:pointer;will-change:transform;z-index:2}
 .face img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;display:block;box-shadow:0 6px 18px #0008}
 .face.hit img{filter:brightness(1.6) saturate(1.6)}
@@ -29,9 +32,9 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
   30%{transform:translate(-50%,-50%) scale(1.5) rotate(10deg);opacity:1}
   100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:0}
 }
-#combo{position:fixed;left:0;right:0;top:86px;text-align:center;font-weight:900;font-size:22px;color:var(--accent);z-index:5;pointer-events:none;opacity:0;transition:opacity .2s}
+#combo{position:fixed;left:0;right:0;top:86px;text-align:center;font-weight:900;font-size:22px;color:var(--accent);text-shadow:0 2px 6px #000c;z-index:5;pointer-events:none;opacity:0;transition:opacity .2s}
 #combo.on{opacity:1}
-.overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:#0d1020e6;z-index:10}
+.overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:#0d1020cc;z-index:10}
 .overlay.hidden{display:none}
 .overlay img{width:130px;height:130px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px #000a}
 h1{margin:0;font-size:40px}
@@ -45,7 +48,7 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
 </head>
 <body>
 <div id="hud">
-  <div class="stat"><small>PUNCHES</small><b id="score">0</b></div>
+  <div class="stat"><small>BKL</small><b id="score">0</b></div>
   <button id="sound" aria-label="Toggle sound">🔊</button>
   <div class="stat"><small>TIME</small><b id="time">60</b></div>
 </div>
@@ -57,7 +60,7 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
   <h1>Punch Gambhir</h1>
   <p>You have 60 seconds. Tap his face to punch it.<br>Quick hits in a row build a combo.</p>
   <button class="btn" id="startBtn">Start</button>
-  <p class="foot">Take out all your frustration.</p>
+  <p class="foot">only his retirement can heal me.</p>
 </div>
 
 <div id="end" class="overlay hidden">
