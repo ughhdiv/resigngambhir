@@ -18,8 +18,8 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 #time.low{color:var(--hot)}
 #sound{pointer-events:auto;background:var(--panel);border:0;border-radius:50%;width:44px;height:44px;font-size:20px;color:var(--text);cursor:pointer}
 
-/* Background image (falls back to dark color if bg.jpg is missing) */
-#arena{position:fixed;inset:0;overflow:hidden;background:var(--bg) url("bg.jpg") center / cover no-repeat}
+/* Background image (falls back to dark color if bg.JPG is missing) */
+#arena{position:fixed;inset:0;overflow:hidden;background:var(--bg) url("bg.JPG") center / cover no-repeat}
 
 .face{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;cursor:pointer;will-change:transform;z-index:2}
 .face img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;display:block;box-shadow:0 6px 18px #0008}
@@ -48,7 +48,7 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
 </head>
 <body>
 <div id="hud">
-  <div class="stat"><small>BKL</small><b id="score">0</b></div>
+  <div class="stat"><small>PUNCHES</small><b id="score">0</b></div>
   <button id="sound" aria-label="Toggle sound">🔊</button>
   <div class="stat"><small>TIME</small><b id="time">60</b></div>
 </div>
@@ -60,7 +60,7 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
   <h1>Punch Gambhir</h1>
   <p>You have 60 seconds. Tap his face to punch it.<br>Quick hits in a row build a combo.</p>
   <button class="btn" id="startBtn">Start</button>
-  <p class="foot">only his retirement can heal me.</p>
+  <p class="foot">I just dont like him.</p>
 </div>
 
 <div id="end" class="overlay hidden">
