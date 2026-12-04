@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d1020">
 <meta name="description" content="A 60-second parody game. Tap the flying faces to punch them.">
-<title>Punch Gambhir</title>
+<title>Punch Gammbhir</title>
 <style>
 :root{--bg:#0d1020;--panel:#171c36;--text:#f2f4ff;--muted:#9aa3c7;--accent:#ffcc29;--hot:#ff4d5e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -60,7 +60,7 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
   <h1>Punch Gambhir</h1>
   <p>You have 60 seconds. Tap his face to punch it.<br>Quick hits in a row build a combo.</p>
   <button class="btn" id="startBtn">Start</button>
-  <p class="foot">I just dont like him.</p>
+  <p class="foot">Please retire.</p>
 </div>
 
 <div id="end" class="overlay hidden">
@@ -76,6 +76,9 @@ p{margin:0;color:var(--muted);max-width:320px;line-height:1.45}
 <script>
 // Your image (must be in the same folder as this file)
 const FACE_URL = "test.jpg";
+
+// Your hit sound (same folder). Leave "" to use the built-in beep.
+const HIT_SOUND = "hit.mp3";
 
 // Cartoon fallback, used if the image fails to load
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -102,7 +105,7 @@ const arena = $("arena"), scoreEl = $("score"), timeEl = $("time"), comboEl = $(
 let score = 0, timeLeft = 60, running = false, combo = 0, lastHit = 0;
 let faces = [], spawnT = 0, last = 0, clock = 0, soundOn = true, raf;
 
-// Sound
+// Built-in beep sound (also the fallback)
 let ac;
 function beep(freq, dur, type = "square", vol = .08) {
   if (!soundOn) return;
@@ -116,6 +119,27 @@ function beep(freq, dur, type = "square", vol = .08) {
     o.start(); o.stop(ac.currentTime + dur);
   } catch (e) {}
 }
+
+// Custom hit sound
+let hitAudio = null, hitReady = false;
+if (HIT_SOUND) {
+  hitAudio = new Audio(HIT_SOUND);
+  hitAudio.preload = "auto";
+  hitAudio.addEventListener("canplaythrough", () => { hitReady = true; }, { once: true });
+  hitAudio.addEventListener("error", () => { hitReady = false; });
+}
+function playHit(comboCount) {
+  if (!soundOn) return;
+  const fallback = () => beep(180 + Math.min(comboCount, 12) * 40, .12, "sawtooth", .1);
+  if (hitReady) {
+    const a = hitAudio.cloneNode(); // clone so fast hits overlap
+    a.volume = 1;
+    a.play().catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
 $("sound").onclick = () => { soundOn = !soundOn; $("sound").textContent = soundOn ? "🔊" : "🔇"; };
 
 function spawn() {
@@ -162,7 +186,7 @@ function punch(f, cx, cy) {
   arena.appendChild(fist); setTimeout(() => fist.remove(), 450);
 
   if (combo >= 3) { comboEl.textContent = "COMBO x" + combo + " 🔥"; comboEl.classList.add("on"); }
-  beep(180 + Math.min(combo, 12) * 40, .12, "sawtooth", .1);
+  playHit(combo);
   if (navigator.vibrate) navigator.vibrate(15);
 }
 
